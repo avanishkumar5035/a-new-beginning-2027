@@ -31,7 +31,7 @@ class SoundEngine {
     if (this.musicPlaying) return;
 
     if (!this.backgroundAudio) {
-      this.backgroundAudio = new Audio('/audio/love-me-like-you-do.mp3');
+      this.backgroundAudio = new Audio('/audio/little-fairy.mp3');
       this.backgroundAudio.loop = true;
       this.backgroundAudio.preload = 'auto';
       this.backgroundAudio.volume = 0.35;
