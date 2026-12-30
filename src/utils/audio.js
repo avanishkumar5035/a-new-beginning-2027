@@ -11,6 +11,7 @@ class SoundEngine {
     this.musicGain = null;
     this.loopTimer = null;
     this.stepIndex = 0;
+    this.backgroundAudio = null;
   }
 
   ensureContext() {
@@ -26,93 +27,29 @@ class SoundEngine {
     return this.ctx;
   }
 
-  // Soft original pentatonic music-box / ambient melody (Indian-festive inspired warmth)
   startMusic() {
-    const ctx = this.ensureContext();
-    if (!ctx) return;
     if (this.musicPlaying) return;
 
-    if (!this.musicGain) {
-      this.musicGain = ctx.createGain();
-      this.musicGain.gain.value = 0.08;
-      this.musicGain.connect(ctx.destination);
+    if (!this.backgroundAudio) {
+      this.backgroundAudio = new Audio('/audio/love-me-like-you-do.mp3');
+      this.backgroundAudio.loop = true;
+      this.backgroundAudio.preload = 'auto';
+      this.backgroundAudio.volume = 0.35;
     }
 
     this.musicPlaying = true;
-    this.musicGain.gain.cancelScheduledValues(ctx.currentTime);
-    this.musicGain.gain.setTargetAtTime(0.085, ctx.currentTime, 0.4);
-
-    // Gentle D-major pentatonic / Raag Yaman-inspired soothing arpeggio
-    const melody = [
-      293.66, 369.99, 440.0, 587.33, 554.37, 440.0, 369.99, 329.63,
-      293.66, 329.63, 440.0, 493.88, 587.33, 659.25, 587.33, 440.0,
-    ];
-    const bass = [146.83, 146.83, 185.0, 185.0, 220.0, 220.0, 164.81, 164.81];
-
-    const playNote = () => {
-      if (!this.musicPlaying || !this.ctx) return;
-      const now = this.ctx.currentTime;
-      const freq = melody[this.stepIndex % melody.length];
-
-      // Bell/music-box sine + harmonic
-      const osc = this.ctx.createOscillator();
-      const osc2 = this.ctx.createOscillator();
-      const env = this.ctx.createGain();
-
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now);
-
-      osc2.type = 'triangle';
-      osc2.frequency.setValueAtTime(freq * 2, now);
-
-      const g2 = this.ctx.createGain();
-      g2.gain.value = 0.14;
-
-      env.gain.setValueAtTime(0.001, now);
-      env.gain.exponentialRampToValueAtTime(0.32, now + 0.04);
-      env.gain.exponentialRampToValueAtTime(0.001, now + 1.55);
-
-      osc.connect(env);
-      osc2.connect(g2);
-      g2.connect(env);
-      env.connect(this.musicGain);
-
-      osc.start(now);
-      osc2.start(now);
-      osc.stop(now + 1.6);
-      osc2.stop(now + 1.6);
-
-      // Soft warm pad bass every 2 beats
-      if (this.stepIndex % 2 === 0) {
-        const bFreq = bass[(this.stepIndex / 2) % bass.length];
-        const bOsc = this.ctx.createOscillator();
-        const bEnv = this.ctx.createGain();
-        bOsc.type = 'sine';
-        bOsc.frequency.setValueAtTime(bFreq, now);
-        bEnv.gain.setValueAtTime(0.001, now);
-        bEnv.gain.exponentialRampToValueAtTime(0.22, now + 0.35);
-        bEnv.gain.exponentialRampToValueAtTime(0.001, now + 1.9);
-        bOsc.connect(bEnv);
-        bEnv.connect(this.musicGain);
-        bOsc.start(now);
-        bOsc.stop(now + 2.0);
-      }
-
-      this.stepIndex += 1;
-    };
-
-    playNote();
-    this.loopTimer = setInterval(playNote, 680);
+    const playPromise = this.backgroundAudio.play();
+    if (playPromise) {
+      playPromise.catch(() => {
+        this.musicPlaying = false;
+      });
+    }
   }
 
   stopMusic() {
     this.musicPlaying = false;
-    if (this.loopTimer) {
-      clearInterval(this.loopTimer);
-      this.loopTimer = null;
-    }
-    if (this.musicGain && this.ctx) {
-      this.musicGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.15);
+    if (this.backgroundAudio) {
+      this.backgroundAudio.pause();
     }
   }
 

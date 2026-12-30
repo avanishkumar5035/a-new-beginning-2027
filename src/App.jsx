@@ -37,6 +37,7 @@ export default function App() {
   }, []);
 
   const handleOpenSurprise = useCallback(() => {
+    soundEngine.startMusic();
     setSurpriseOpened(true);
     setMusicPlaying(soundEngine.musicPlaying);
     setAutoFireworks(true);
