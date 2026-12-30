@@ -33,7 +33,6 @@ export default function MakeAWish({ visitorName }) {
     setJustReleased(true);
     soundEngine.playCatch(true);
 
-    // Spawn rising sky lantern animation
     const lanternId = Date.now() + Math.random();
     const leftPct = 18 + Math.random() * 64;
     setFlyingLanterns((prev) => [...prev, { id: lanternId, text: cleaned, left: `${leftPct}%` }]);
@@ -52,11 +51,11 @@ export default function MakeAWish({ visitorName }) {
             style={{ left: l.left, bottom: '-20px' }}
             className="animate-lantern-rise absolute flex flex-col items-center"
           >
-            <div className="relative flex h-20 w-16 items-center justify-center rounded-t-full rounded-b-lg border border-amber-200/70 bg-gradient-to-b from-amber-300 via-orange-400 to-rose-500 shadow-[0_0_45px_rgba(251,191,36,0.9)]">
-              <div className="h-5 w-4 rounded-full bg-yellow-100 blur-[3px]" />
+            <div className="relative flex h-20 w-16 items-center justify-center rounded-t-full rounded-b-lg border-2 border-[#14213D]/30 bg-gradient-to-b from-[#F1D3B3] via-[#D4A373] to-[#B07D4B] shadow-[0_12px_35px_rgba(212,163,115,0.65)]">
+              <div className="h-5 w-4 rounded-full bg-white/80 blur-[2px]" />
             </div>
-            <div className="mt-0.5 h-1.5 w-8 rounded-full bg-amber-900/70" />
-            <span className="mt-2 max-w-[140px] truncate rounded-full bg-black/50 px-2.5 py-0.5 text-[11px] font-medium text-amber-100 backdrop-blur-xs">
+            <div className="mt-0.5 h-1.5 w-8 rounded-full bg-[#14213D]" />
+            <span className="mt-2 max-w-[140px] truncate rounded-full bg-[#14213D] px-3 py-0.5 text-[11px] font-medium text-[#F7F5F0] shadow-md">
               {l.text}
             </span>
           </div>
@@ -72,7 +71,7 @@ export default function MakeAWish({ visitorName }) {
 
         <div className="glass-card-strong rounded-3xl p-6 sm:p-9">
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            <label htmlFor="wish-input" className="text-sm font-medium text-amber-200">
+            <label htmlFor="wish-input" className="text-sm font-bold text-[#14213D]">
               {visitorName ? `${visitorName}, 2027` : '2027'} ke liye apni wish likho:
             </label>
             <textarea
@@ -82,10 +81,10 @@ export default function MakeAWish({ visitorName }) {
               value={wishText}
               onChange={(e) => setWishText(e.target.value)}
               placeholder="e.g., Meri family hamesha khush aur healthy rahe, aur mera dream goal poora ho... ❤️"
-              className="w-full resize-none rounded-2xl border border-white/20 bg-white/10 p-4 text-sm text-white placeholder-slate-400 transition outline-none focus:border-amber-300 focus:bg-white/15 focus:ring-2 focus:ring-amber-300/30 sm:text-base"
+              className="w-full resize-none rounded-2xl border border-[#D4A373]/60 bg-[#F7F5F0] p-4 text-sm text-[#212529] placeholder-[#5C677D]/70 transition outline-none focus:border-[#14213D] focus:bg-white focus:ring-2 focus:ring-[#D4A373]/40 sm:text-base"
             />
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="text-xs text-slate-400">{wishText.length}/180 characters</span>
+              <span className="text-xs text-[#5C677D]">{wishText.length}/180 characters</span>
               <button
                 type="submit"
                 disabled={!wishText.trim()}
@@ -103,19 +102,18 @@ export default function MakeAWish({ visitorName }) {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className="mt-6 flex items-center justify-center gap-2 rounded-2xl border border-amber-300/35 bg-amber-400/15 px-5 py-3.5 text-center text-sm font-semibold text-amber-100 sm:text-base"
+                className="mt-6 flex items-center justify-center gap-2 rounded-2xl border border-[#D4A373] bg-[#D4A373]/18 px-5 py-3.5 text-center text-sm font-bold text-[#14213D] sm:text-base"
               >
-                <Sparkles className="h-4 w-4 shrink-0 text-amber-300" />
+                <Sparkles className="h-4 w-4 shrink-0 text-[#B07D4B]" />
                 May all your dreams come true ❤️
               </motion.div>
             )}
           </AnimatePresence>
 
-          {/* Saved Local Wishes */}
           {wishes.length > 0 && (
-            <div className="mt-8 border-t border-white/10 pt-6">
+            <div className="mt-8 border-t border-[#D4A373]/40 pt-6">
               <div className="mb-4 flex items-center justify-between">
-                <h3 className="text-xs font-bold tracking-[0.2em] text-purple-200 uppercase">
+                <h3 className="text-xs font-bold tracking-[0.2em] text-[#14213D] uppercase">
                   Your Saved Wishes ({wishes.length})
                 </h3>
                 <button
@@ -124,7 +122,7 @@ export default function MakeAWish({ visitorName }) {
                     storage.clearWishes();
                     setWishes([]);
                   }}
-                  className="inline-flex cursor-pointer items-center gap-1 text-[11px] text-slate-400 transition hover:text-rose-300"
+                  className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium text-[#5C677D] transition hover:text-rose-600"
                 >
                   <Trash2 className="h-3 w-3" />
                   Clear
@@ -134,10 +132,10 @@ export default function MakeAWish({ visitorName }) {
                 {wishes.map((w) => (
                   <div
                     key={w.id}
-                    className="rounded-2xl border border-amber-300/15 bg-white/5 px-4 py-3 text-left"
+                    className="rounded-2xl border border-[#D4A373]/45 bg-[#F7F5F0] px-4 py-3 text-left"
                   >
-                    <p className="text-sm text-amber-50">🏮 {w.text}</p>
-                    <p className="mt-1 text-[11px] text-slate-400">
+                    <p className="text-sm font-medium text-[#212529]">🏮 {w.text}</p>
+                    <p className="mt-1 text-[11px] text-[#5C677D]">
                       — {w.author} • {w.createdAt}
                     </p>
                   </div>

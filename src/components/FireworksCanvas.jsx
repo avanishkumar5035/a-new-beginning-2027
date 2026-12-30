@@ -1,16 +1,16 @@
 import React, { useEffect, useRef } from 'react';
 import { soundEngine } from '../utils/audio';
 
+// Rich jewel-toned festive palettes that pop vividly on #F7F5F0 light background
 const PALETTES = [
-  ['#fde047', '#f59e0b', '#fef08a', '#ffffff'],
-  ['#f472b6', '#ec4899', '#fbcfe8', '#fde047'],
-  ['#c084fc', '#a855f7', '#e9d5ff', '#f9a8d4'],
-  ['#38bdf8', '#818cf8', '#fde047', '#ffffff'],
+  ['#D4A373', '#B07D4B', '#14213D', '#E8C59E'],
+  ['#14213D', '#2A4275', '#D4A373', '#5C677D'],
+  ['#B8536B', '#D4A373', '#14213D', '#E08B9F'],
+  ['#9E6B3B', '#D4A373', '#2E5E60', '#14213D'],
 ];
 
 /**
- * Realistic HTML5 Canvas fireworks overlay.
- * Trigger bursts from anywhere via window.dispatchEvent(new CustomEvent('launch-fireworks', { detail: { intensity: 'grand' | 'burst' } }))
+ * HTML5 Canvas fireworks overlay.
  */
 export function launchFireworks(intensity = 'burst', count = 5) {
   window.dispatchEvent(
@@ -57,7 +57,7 @@ export default function FireworksCanvas({ autoActive = false }) {
     };
 
     const explode = (rocket) => {
-      const count = isMobile ? 42 : 70;
+      const count = isMobile ? 42 : 68;
       const ringBonus = Math.random() > 0.5;
       for (let i = 0; i < count; i++) {
         const angle = ringBonus
@@ -65,21 +65,20 @@ export default function FireworksCanvas({ autoActive = false }) {
           : Math.random() * Math.PI * 2;
         const speed = ringBonus
           ? 2.2 + Math.random() * 2.4
-          : 1.2 + Math.random() * 4.8;
+          : 1.2 + Math.random() * 4.6;
         const color = rocket.palette[i % rocket.palette.length];
         particlesRef.current.push({
           x: rocket.x,
           y: rocket.y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          alpha: 1,
-          decay: 0.012 + Math.random() * 0.016,
-          size: isMobile ? 1.8 + Math.random() * 1.5 : 2 + Math.random() * 2,
+          alpha: 0.95,
+          decay: 0.013 + Math.random() * 0.016,
+          size: isMobile ? 2 + Math.random() * 1.6 : 2.3 + Math.random() * 2.1,
           color,
-          gravity: 0.048,
+          gravity: 0.05,
         });
       }
-      // Subtle boom sound only when tab active
       if (!document.hidden && Math.random() > 0.35) {
         soundEngine.playFireworkBoom();
       }
@@ -88,7 +87,7 @@ export default function FireworksCanvas({ autoActive = false }) {
     const handleLaunch = (e) => {
       if (prefersReduced) return;
       const { intensity = 'burst', count = 5 } = e.detail || {};
-      const total = intensity === 'grand' ? (isMobile ? 10 : 16) : Math.min(count, isMobile ? 6 : 10);
+      const total = intensity === 'grand' ? (isMobile ? 10 : 15) : Math.min(count, isMobile ? 6 : 9);
       for (let i = 0; i < total; i++) {
         setTimeout(() => spawnRocket(), i * (intensity === 'grand' ? 240 : 180));
       }
@@ -99,16 +98,15 @@ export default function FireworksCanvas({ autoActive = false }) {
     let autoTimer = null;
     if (autoActive && !prefersReduced) {
       autoTimer = setInterval(() => {
-        if (!document.hidden && particlesRef.current.length < 240) {
+        if (!document.hidden && particlesRef.current.length < 220) {
           spawnRocket();
         }
-      }, isMobile ? 2200 : 1500);
+      }, isMobile ? 2600 : 1900);
     }
 
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Update rockets
       for (let i = rocketsRef.current.length - 1; i >= 0; i--) {
         const r = rocketsRef.current[i];
         r.trail.push({ x: r.x, y: r.y });
@@ -118,17 +116,16 @@ export default function FireworksCanvas({ autoActive = false }) {
         r.y += r.vy;
         r.vy += 0.09;
 
-        // Draw rocket trail
         for (let t = 0; t < r.trail.length; t++) {
           const pt = r.trail[t];
           ctx.beginPath();
-          ctx.arc(pt.x, pt.y, 1.8 * (t / r.trail.length), 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(253, 224, 71, ${(t / r.trail.length) * 0.7})`;
+          ctx.arc(pt.x, pt.y, 1.9 * (t / r.trail.length), 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(212, 163, 115, ${(t / r.trail.length) * 0.7})`;
           ctx.fill();
         }
 
         ctx.beginPath();
-        ctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+        ctx.arc(r.x, r.y, 2.6, 0, Math.PI * 2);
         ctx.fillStyle = r.color;
         ctx.fill();
 
@@ -138,13 +135,12 @@ export default function FireworksCanvas({ autoActive = false }) {
         }
       }
 
-      // Update particles
       for (let i = particlesRef.current.length - 1; i >= 0; i--) {
         const p = particlesRef.current[i];
         p.x += p.vx;
         p.y += p.vy;
         p.vy += p.gravity;
-        p.vx *= 0.985;
+        p.vx *= 0.984;
         p.alpha -= p.decay;
 
         if (p.alpha <= 0) {
@@ -157,8 +153,6 @@ export default function FireworksCanvas({ autoActive = false }) {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = p.color;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = p.color;
         ctx.fill();
         ctx.restore();
       }

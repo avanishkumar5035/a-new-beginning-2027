@@ -35,7 +35,7 @@ export default function ResolutionGenerator({ visitorName }) {
           particleCount: 55,
           spread: 70,
           origin: { y: 0.65 },
-          colors: ['#fde047', '#f472b6', '#c084fc'],
+          colors: ['#D4A373', '#14213D', '#E8C59E'],
         });
       }
     }, 85);
@@ -56,7 +56,7 @@ export default function ResolutionGenerator({ visitorName }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback ignored gracefully
+      // ignore
     }
   };
 
@@ -70,7 +70,7 @@ export default function ResolutionGenerator({ visitorName }) {
         />
 
         <div className="glass-card-strong flex flex-col items-center rounded-3xl p-7 text-center sm:p-10">
-          <div className="mb-7 flex min-h-[160px] w-full flex-col items-center justify-center rounded-2xl border border-amber-300/25 bg-black/25 px-6 py-7">
+          <div className="mb-7 flex min-h-[160px] w-full flex-col items-center justify-center rounded-2xl border border-[#D4A373]/55 bg-[#F7F5F0] px-6 py-7">
             <AnimatePresence mode="wait">
               {current ? (
                 <motion.div
@@ -82,10 +82,10 @@ export default function ResolutionGenerator({ visitorName }) {
                   className="flex flex-col items-center"
                 >
                   <span className="text-4xl">{current.emoji}</span>
-                  <h3 className="mt-3 font-serif-luxury text-2xl font-bold text-gold-glow sm:text-3xl">
+                  <h3 className="mt-3 font-serif-luxury text-2xl font-bold text-[#212529] sm:text-3xl">
                     &ldquo;{current.text}&rdquo;
                   </h3>
-                  <p className="mt-2 max-w-md text-xs text-purple-100/85 sm:text-sm">
+                  <p className="mt-2 max-w-md text-xs text-[#5C677D] sm:text-sm">
                     {current.sub}
                   </p>
                 </motion.div>
@@ -94,7 +94,7 @@ export default function ResolutionGenerator({ visitorName }) {
                   key="empty"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="flex flex-col items-center gap-2 text-slate-300"
+                  className="flex flex-col items-center gap-2 text-[#5C677D]"
                 >
                   <span className="text-4xl">📝</span>
                   <p className="text-sm sm:text-base">
@@ -123,19 +123,19 @@ export default function ResolutionGenerator({ visitorName }) {
                 onClick={handleSave}
                 className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition ${
                   saved
-                    ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-200'
-                    : 'border-white/15 bg-white/5 text-slate-200 hover:bg-white/10'
+                    ? 'border-[#14213D] bg-[#14213D] text-[#F7F5F0]'
+                    : 'border-[#D4A373]/60 bg-[#F7F5F0] text-[#14213D] hover:bg-[#D4A373]/20'
                 }`}
               >
-                {saved ? <BookmarkCheck className="h-3.5 w-3.5" /> : <Bookmark className="h-3.5 w-3.5" />}
+                {saved ? <BookmarkCheck className="h-3.5 w-3.5 text-[#D4A373]" /> : <Bookmark className="h-3.5 w-3.5 text-[#B07D4B]" />}
                 {saved ? 'Saved on Device' : 'Lock This Resolution'}
               </button>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-amber-200 transition hover:bg-white/10"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#D4A373]/60 bg-[#F7F5F0] px-4 py-2 text-xs font-semibold text-[#14213D] transition hover:bg-[#D4A373]/20"
               >
-                {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                {copied ? <Check className="h-3.5 w-3.5 text-[#14213D]" /> : <Copy className="h-3.5 w-3.5 text-[#B07D4B]" />}
                 {copied ? 'Copied!' : 'Copy'}
               </button>
             </div>

@@ -5,7 +5,7 @@ import SectionHeader from './SectionHeader';
 import { FAMILY_MEMORIES } from '../config/siteConfig';
 
 export default function FamilyMemories() {
-  const [viewMode, setViewMode] = useState('grid'); // 'grid' | 'slideshow'
+  const [viewMode, setViewMode] = useState('grid');
   const [slideIdx, setSlideIdx] = useState(0);
   const [autoPlay, setAutoPlay] = useState(true);
   const [lightboxIdx, setLightboxIdx] = useState(null);
@@ -36,25 +36,25 @@ export default function FamilyMemories() {
           <button
             type="button"
             onClick={() => setViewMode('grid')}
-            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-5 py-2 text-xs font-semibold transition ${
               viewMode === 'grid'
-                ? 'bg-amber-400 text-[#140c29]'
-                : 'glass-card text-slate-200 hover:bg-white/10'
+                ? 'bg-[#14213D] text-[#F7F5F0] shadow-md'
+                : 'border border-[#D4A373]/60 bg-white text-[#14213D] hover:bg-[#D4A373]/15'
             }`}
           >
-            <LayoutGrid className="h-3.5 w-3.5" />
+            <LayoutGrid className="h-3.5 w-3.5 text-[#D4A373]" />
             Polaroid Wall
           </button>
           <button
             type="button"
             onClick={() => setViewMode('slideshow')}
-            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-5 py-2 text-xs font-semibold transition ${
               viewMode === 'slideshow'
-                ? 'bg-amber-400 text-[#140c29]'
-                : 'glass-card text-slate-200 hover:bg-white/10'
+                ? 'bg-[#14213D] text-[#F7F5F0] shadow-md'
+                : 'border border-[#D4A373]/60 bg-white text-[#14213D] hover:bg-[#D4A373]/15'
             }`}
           >
-            <Presentation className="h-3.5 w-3.5" />
+            <Presentation className="h-3.5 w-3.5 text-[#D4A373]" />
             Slideshow
           </button>
         </div>
@@ -78,27 +78,27 @@ export default function FamilyMemories() {
                   whileHover={{ rotate: 0, scale: 1.04, y: -6, zIndex: 20 }}
                   onClick={() => setLightboxIdx(idx)}
                   style={{ rotate: mem.rotation }}
-                  className="group relative cursor-pointer rounded-md bg-[#fffdf7] p-3 pb-7 shadow-[0_22px_50px_rgba(0,0,0,0.55)] transition-shadow hover:shadow-[0_30px_65px_rgba(251,191,36,0.28)]"
+                  className="group relative cursor-pointer rounded-md border border-[#D4A373]/40 bg-white p-3 pb-7 shadow-[0_18px_40px_rgba(20,33,61,0.12)] transition-shadow hover:shadow-[0_24px_55px_rgba(20,33,61,0.2)]"
                 >
-                  {/* Decorative washi tape */}
-                  <div className="pointer-events-none absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 rotate-1 rounded-xs bg-amber-200/75 shadow-sm backdrop-blur-xs" />
+                  {/* Decorative champagne-gold tape */}
+                  <div className="pointer-events-none absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 rotate-1 rounded-xs bg-[#D4A373]/55 shadow-sm backdrop-blur-xs" />
 
-                  <div className="relative aspect-square overflow-hidden rounded-xs bg-slate-900">
+                  <div className="relative aspect-square overflow-hidden rounded-xs bg-[#14213D]">
                     <img
                       src={mem.image}
                       alt={mem.caption}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute right-2 bottom-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white opacity-0 transition group-hover:opacity-100">
+                    <div className="absolute right-2 bottom-2 flex h-8 w-8 items-center justify-center rounded-full bg-[#14213D]/80 text-[#F7F5F0] opacity-0 transition group-hover:opacity-100">
                       <Maximize2 className="h-4 w-4" />
                     </div>
                   </div>
                   <figcaption className="mt-3 text-center">
-                    <span className="block font-hand text-xl leading-snug font-bold text-[#2f2119]">
+                    <span className="block font-hand text-xl leading-snug font-bold text-[#212529]">
                       {mem.caption}
                     </span>
-                    <span className="mt-1 block text-[11px] font-medium tracking-wider text-amber-800/70 uppercase">
+                    <span className="mt-1 block text-[11px] font-semibold tracking-wider text-[#B07D4B] uppercase">
                       {mem.date}
                     </span>
                   </figcaption>
@@ -113,8 +113,8 @@ export default function FamilyMemories() {
               exit={{ opacity: 0 }}
               className="mx-auto max-w-xl"
             >
-              <div className="relative rounded-md bg-[#fffdf7] p-4 pb-8 shadow-[0_30px_70px_rgba(0,0,0,0.65)]">
-                <div className="relative aspect-square overflow-hidden rounded-xs bg-slate-900">
+              <div className="relative rounded-md border border-[#D4A373]/50 bg-white p-4 pb-8 shadow-[0_24px_55px_rgba(20,33,61,0.16)]">
+                <div className="relative aspect-square overflow-hidden rounded-xs bg-[#14213D]">
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={FAMILY_MEMORIES[slideIdx].id}
@@ -131,20 +131,19 @@ export default function FamilyMemories() {
                 </div>
 
                 <div className="mt-4 text-center">
-                  <p className="font-hand text-2xl font-bold text-[#2f2119]">
+                  <p className="font-hand text-2xl font-bold text-[#212529]">
                     {FAMILY_MEMORIES[slideIdx].caption}
                   </p>
-                  <p className="mt-1 text-xs font-semibold tracking-wider text-amber-800/75 uppercase">
+                  <p className="mt-1 text-xs font-semibold tracking-wider text-[#B07D4B] uppercase">
                     {FAMILY_MEMORIES[slideIdx].date} • {slideIdx + 1} / {FAMILY_MEMORIES.length}
                   </p>
                 </div>
 
-                {/* Controls */}
                 <button
                   type="button"
                   onClick={prevSlide}
                   aria-label="Previous photo"
-                  className="absolute top-[42%] left-2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white transition hover:bg-black/80"
+                  className="absolute top-[42%] left-2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#14213D]/85 text-[#F7F5F0] transition hover:bg-[#14213D]"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
@@ -152,7 +151,7 @@ export default function FamilyMemories() {
                   type="button"
                   onClick={nextSlide}
                   aria-label="Next photo"
-                  className="absolute top-[42%] right-2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white transition hover:bg-black/80"
+                  className="absolute top-[42%] right-2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#14213D]/85 text-[#F7F5F0] transition hover:bg-[#14213D]"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </button>
@@ -162,9 +161,9 @@ export default function FamilyMemories() {
                 <button
                   type="button"
                   onClick={() => setAutoPlay((v) => !v)}
-                  className="glass-card inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-amber-200"
+                  className="btn-navy inline-flex cursor-pointer items-center gap-1.5 rounded-full px-5 py-2 text-xs font-semibold"
                 >
-                  {autoPlay ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                  {autoPlay ? <Pause className="h-3.5 w-3.5 text-[#D4A373]" /> : <Play className="h-3.5 w-3.5 text-[#D4A373]" />}
                   {autoPlay ? 'Pause Auto' : 'Resume Auto'}
                 </button>
               </div>
@@ -172,9 +171,9 @@ export default function FamilyMemories() {
           )}
         </AnimatePresence>
 
-        <p className="mt-8 text-center text-[11px] text-slate-400">
-          Tip: Add your real family photos inside <code className="text-amber-200">public/images/</code> and update captions in{' '}
-          <code className="text-amber-200">src/config/siteConfig.js</code>.
+        <p className="mt-8 text-center text-[11px] text-[#5C677D]">
+          Tip: Add your real family photos inside <code className="font-semibold text-[#14213D]">public/images/</code> and update captions in{' '}
+          <code className="font-semibold text-[#14213D]">src/config/siteConfig.js</code>.
         </p>
       </div>
 
@@ -186,13 +185,13 @@ export default function FamilyMemories() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setLightboxIdx(null)}
-            className="fixed inset-0 z-[90] flex flex-col items-center justify-center bg-[#050816]/92 p-4 backdrop-blur-lg"
+            className="fixed inset-0 z-[90] flex flex-col items-center justify-center bg-[#14213D]/92 p-4 backdrop-blur-md"
           >
             <button
               type="button"
               onClick={() => setLightboxIdx(null)}
               aria-label="Close fullscreen view"
-              className="absolute top-4 right-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+              className="absolute top-4 right-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#D4A373]/60 bg-[#14213D] text-[#F7F5F0] hover:bg-[#D4A373] hover:text-[#14213D]"
             >
               <X className="h-5 w-5" />
             </button>
@@ -202,14 +201,14 @@ export default function FamilyMemories() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-2xl rounded-lg bg-[#fffdf7] p-3 pb-6 shadow-2xl"
+              className="relative max-w-2xl rounded-lg bg-[#F7F5F0] p-3 pb-6 shadow-2xl"
             >
               <img
                 src={FAMILY_MEMORIES[lightboxIdx].image}
                 alt={FAMILY_MEMORIES[lightboxIdx].caption}
                 className="max-h-[68vh] w-full rounded-sm object-contain"
               />
-              <p className="mt-3 text-center font-hand text-2xl font-bold text-[#2f2119]">
+              <p className="mt-3 text-center font-hand text-2xl font-bold text-[#212529]">
                 {FAMILY_MEMORIES[lightboxIdx].caption}
               </p>
             </motion.div>
@@ -220,17 +219,17 @@ export default function FamilyMemories() {
                 onClick={() =>
                   setLightboxIdx((i) => (i - 1 + FAMILY_MEMORIES.length) % FAMILY_MEMORIES.length)
                 }
-                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#D4A373]/60 bg-[#14213D] text-[#F7F5F0] hover:bg-[#D4A373] hover:text-[#14213D]"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
-              <span className="text-xs font-semibold text-amber-200">
+              <span className="text-xs font-semibold text-[#D4A373]">
                 {lightboxIdx + 1} / {FAMILY_MEMORIES.length}
               </span>
               <button
                 type="button"
                 onClick={() => setLightboxIdx((i) => (i + 1) % FAMILY_MEMORIES.length)}
-                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#D4A373]/60 bg-[#14213D] text-[#F7F5F0] hover:bg-[#D4A373] hover:text-[#14213D]"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>

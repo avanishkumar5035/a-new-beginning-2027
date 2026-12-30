@@ -42,7 +42,7 @@ export default function CountdownSection({ visitorName, onNewYearArrived }) {
           particleCount: 150,
           spread: 110,
           origin: { y: 0.55 },
-          colors: ['#fde047', '#ec4899', '#a855f7', '#38bdf8'],
+          colors: ['#D4A373', '#14213D', '#E8C59E', '#B07D4B'],
         });
       }
     }, 1000);
@@ -58,7 +58,7 @@ export default function CountdownSection({ visitorName, onNewYearArrived }) {
       particleCount: 120,
       spread: 95,
       origin: { y: 0.6 },
-      colors: ['#fde047', '#f59e0b', '#ec4899', '#c084fc', '#ffffff'],
+      colors: ['#D4A373', '#14213D', '#E8C59E', '#5C677D', '#B07D4B'],
     });
   };
 
@@ -88,13 +88,13 @@ export default function CountdownSection({ visitorName, onNewYearArrived }) {
                 exit={{ opacity: 0, scale: 0.9 }}
                 className="flex flex-col items-center gap-4 py-4"
               >
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-amber-300 via-pink-500 to-purple-500 shadow-[0_0_40px_rgba(251,191,36,0.5)]">
-                  <PartyPopper className="h-8 w-8 text-[#140b29]" />
+                <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#D4A373] bg-[#14213D] shadow-[0_10px_30px_rgba(20,33,61,0.22)]">
+                  <PartyPopper className="h-8 w-8 text-[#D4A373]" />
                 </div>
-                <h3 className="font-display text-3xl font-extrabold text-gold-glow sm:text-5xl">
+                <h3 className="font-display text-3xl font-extrabold text-[#212529] sm:text-5xl">
                   HAPPY NEW YEAR 2027! 🎆
                 </h3>
-                <p className="max-w-lg text-sm text-purple-100 sm:text-base">
+                <p className="max-w-lg text-sm text-[#5C677D] sm:text-base">
                   {visitorName ? `Dear ${visitorName}, ` : ''}naye saal ka swagat dhoom-dhaam se karo!
                   Bhagwan kare 2027 aapke aur aapki family ke liye sabse magical saal ban jaaye! ❤️
                 </p>
@@ -112,7 +112,7 @@ export default function CountdownSection({ visitorName, onNewYearArrived }) {
                     <button
                       type="button"
                       onClick={() => setPreviewMode(false)}
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-xs font-semibold text-slate-200 transition hover:bg-white/10"
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#14213D]/25 bg-[#F7F5F0] px-5 py-3 text-xs font-semibold text-[#14213D] transition hover:border-[#D4A373]"
                     >
                       <Clock className="h-4 w-4" />
                       Back to Live Countdown
@@ -131,19 +131,19 @@ export default function CountdownSection({ visitorName, onNewYearArrived }) {
                   {units.map((u) => (
                     <div
                       key={u.label}
-                      className="glass-card relative flex flex-col items-center justify-center overflow-hidden rounded-2xl px-3 py-6 sm:py-8"
+                      className="relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#D4A373]/45 bg-[#14213D] px-3 py-6 shadow-[0_14px_30px_rgba(20,33,61,0.16)] sm:py-8"
                     >
-                      <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-amber-300/70 to-transparent" />
+                      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-[#D4A373] to-transparent" />
                       <motion.span
                         key={u.value}
-                        initial={{ y: -8, opacity: 0.4, scale: 0.96 }}
+                        initial={{ y: -8, opacity: 0.5, scale: 0.96 }}
                         animate={{ y: 0, opacity: 1, scale: 1 }}
                         transition={{ duration: 0.28 }}
-                        className="font-display text-4xl font-extrabold tabular-nums text-gold-glow sm:text-6xl"
+                        className="font-display text-4xl font-extrabold tabular-nums text-[#F7F5F0] sm:text-6xl"
                       >
                         {u.value}
                       </motion.span>
-                      <span className="mt-2 text-[11px] font-semibold tracking-[0.22em] text-purple-200/80 uppercase">
+                      <span className="mt-2 text-[11px] font-semibold tracking-[0.22em] text-[#D4A373] uppercase">
                         {u.label}
                       </span>
                     </div>
@@ -159,7 +159,7 @@ export default function CountdownSection({ visitorName, onNewYearArrived }) {
                     <PartyPopper className="h-4 w-4" />
                     Preview New Year Celebration 🎆
                   </button>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-[#5C677D]">
                     Can&apos;t wait till midnight? Tap above to launch the grand preview!
                   </p>
                 </div>

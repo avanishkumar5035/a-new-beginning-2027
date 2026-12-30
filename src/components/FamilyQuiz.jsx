@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { Download, RotateCcw, Award, Sparkles } from 'lucide-react';
@@ -12,93 +12,80 @@ function drawCertificateCanvas(name, personality) {
   canvas.height = 800;
   const ctx = canvas.getContext('2d');
 
-  // Deep midnight luxury background
-  const bg = ctx.createLinearGradient(0, 0, 1200, 800);
-  bg.addColorStop(0, '#090d28');
-  bg.addColorStop(0.5, '#1b1140');
-  bg.addColorStop(1, '#090d28');
-  ctx.fillStyle = bg;
+  // Warm ivory stationery background
+  ctx.fillStyle = '#F7F5F0';
   ctx.fillRect(0, 0, 1200, 800);
 
-  // Subtle decorative stars
-  for (let i = 0; i < 65; i++) {
-    const sx = (i * 193) % 1200;
-    const sy = (i * 97) % 800;
-    ctx.fillStyle = i % 3 === 0 ? 'rgba(253, 224, 71, 0.55)' : 'rgba(255,255,255,0.35)';
-    ctx.beginPath();
-    ctx.arc(sx, sy, (i % 3) + 1, 0, Math.PI * 2);
-    ctx.fill();
-  }
+  // Subtle top navy ribbon band
+  ctx.fillStyle = '#14213D';
+  ctx.fillRect(0, 0, 1200, 18);
+  ctx.fillRect(0, 782, 1200, 18);
 
-  // Outer golden border
-  ctx.strokeStyle = '#fde047';
-  ctx.lineWidth = 10;
-  ctx.strokeRect(36, 36, 1128, 728);
+  // Outer navy border
+  ctx.strokeStyle = '#14213D';
+  ctx.lineWidth = 8;
+  ctx.strokeRect(42, 42, 1116, 716);
 
-  // Inner subtle border
-  ctx.strokeStyle = 'rgba(244, 114, 182, 0.6)';
-  ctx.lineWidth = 3;
-  ctx.strokeRect(56, 56, 1088, 688);
+  // Inner accent gold border
+  ctx.strokeStyle = '#D4A373';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(58, 58, 1084, 684);
 
   // Corner sparkles
-  ctx.fillStyle = '#fde047';
+  ctx.fillStyle = '#D4A373';
   ctx.font = 'bold 28px Georgia, serif';
   ctx.textAlign = 'center';
-  ctx.fillText('✦', 82, 92);
-  ctx.fillText('✦', 1118, 92);
-  ctx.fillText('✦', 82, 726);
-  ctx.fillText('✦', 1118, 726);
+  ctx.fillText('✦', 86, 94);
+  ctx.fillText('✦', 1114, 94);
+  ctx.fillText('✦', 86, 722);
+  ctx.fillText('✦', 1114, 722);
 
-  // Top Header
-  ctx.fillStyle = '#f9a8d4';
-  ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('OFFICIAL NEW YEAR 2027 AWARD CERTIFICATE', 600, 130);
+  // Header
+  ctx.fillStyle = '#5C677D';
+  ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('OFFICIAL NEW YEAR 2027 AWARD CERTIFICATE', 600, 134);
 
-  ctx.fillStyle = '#fde047';
+  ctx.fillStyle = '#14213D';
   ctx.font = 'bold 54px Georgia, serif';
-  ctx.fillText('Family Namuna Award', 600, 200);
+  ctx.fillText('Family Namuna Award', 600, 204);
 
   // Divider
-  const lineGrad = ctx.createLinearGradient(250, 0, 950, 0);
-  lineGrad.addColorStop(0, 'transparent');
-  lineGrad.addColorStop(0.5, '#fde047');
-  lineGrad.addColorStop(1, 'transparent');
-  ctx.strokeStyle = lineGrad;
+  ctx.strokeStyle = '#D4A373';
   ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(250, 232);
-  ctx.lineTo(950, 232);
+  ctx.moveTo(320, 232);
+  ctx.lineTo(880, 232);
   ctx.stroke();
 
   // Presented to
-  ctx.fillStyle = '#cbd5e1';
-  ctx.font = 'italic 26px Georgia, serif';
+  ctx.fillStyle = '#5C677D';
+  ctx.font = 'italic 25px Georgia, serif';
   ctx.fillText('This prestigious (totally funny) award is proudly presented to', 600, 290);
 
-  // Recipient name
-  ctx.fillStyle = '#ffffff';
+  // Recipient Name
+  ctx.fillStyle = '#212529';
   ctx.font = 'bold 62px Georgia, serif';
   ctx.fillText(name || 'Pyare Family Member', 600, 368);
 
   // Award Title Badge
-  ctx.fillStyle = 'rgba(253, 224, 71, 0.14)';
-  ctx.strokeStyle = personality.color || '#fde047';
-  ctx.lineWidth = 3;
+  ctx.fillStyle = '#14213D';
+  ctx.strokeStyle = '#D4A373';
+  ctx.lineWidth = 4;
   ctx.beginPath();
-  ctx.roundRect(220, 408, 760, 118, 28);
+  ctx.roundRect(210, 408, 780, 118, 24);
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = personality.color || '#fde047';
-  ctx.font = 'bold 42px "Plus Jakarta Sans", sans-serif';
+  ctx.fillStyle = '#F7F5F0';
+  ctx.font = 'bold 40px "Plus Jakarta Sans", sans-serif';
   ctx.fillText(`${personality.emoji}  ${personality.title}`, 600, 466);
 
-  ctx.fillStyle = '#fde68a';
-  ctx.font = 'italic 22px Georgia, serif';
+  ctx.fillStyle = '#D4A373';
+  ctx.font = 'italic 21px Georgia, serif';
   ctx.fillText(`"${personality.tagline}"`, 600, 504);
 
   // Description wrapped
-  ctx.fillStyle = '#e2e8f0';
+  ctx.fillStyle = '#5C677D';
   ctx.font = '21px "Plus Jakarta Sans", sans-serif';
   const words = personality.desc.split(' ');
   let line = '';
@@ -116,7 +103,7 @@ function drawCertificateCanvas(name, personality) {
   if (line) ctx.fillText(line.trim(), 600, y);
 
   // Footer Signatures
-  ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+  ctx.strokeStyle = '#D4A373';
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(180, 690);
@@ -128,13 +115,13 @@ function drawCertificateCanvas(name, personality) {
   ctx.lineTo(1020, 690);
   ctx.stroke();
 
-  ctx.fillStyle = '#fde68a';
+  ctx.fillStyle = '#14213D';
   ctx.font = 'bold 24px Georgia, serif';
   ctx.fillText(SITE_CONFIG.creatorName, 305, 678);
   ctx.fillText('1 January 2027', 895, 678);
 
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = '16px "Plus Jakarta Sans", sans-serif';
+  ctx.fillStyle = '#5C677D';
+  ctx.font = '15px "Plus Jakarta Sans", sans-serif';
   ctx.fillText('Certified By (With Love)', 305, 718);
   ctx.fillText(SITE_CONFIG.siteName, 895, 718);
 
@@ -145,7 +132,6 @@ export default function FamilyQuiz({ visitorName }) {
   const [step, setStep] = useState(0);
   const [scores, setScores] = useState({});
   const [result, setResult] = useState(null);
-  const downloadHintRef = useRef(null);
 
   const totalQ = QUIZ_QUESTIONS.length;
   const displayName = visitorName || 'Champion';
@@ -158,7 +144,6 @@ export default function FamilyQuiz({ visitorName }) {
     if (step + 1 < totalQ) {
       setStep(step + 1);
     } else {
-      // Calculate winner
       const keys = Object.keys(QUIZ_PERSONALITIES);
       let winnerKey = 'comedian';
       let maxVal = -1;
@@ -175,7 +160,7 @@ export default function FamilyQuiz({ visitorName }) {
         particleCount: 110,
         spread: 90,
         origin: { y: 0.6 },
-        colors: ['#fde047', '#ec4899', '#a855f7', '#38bdf8'],
+        colors: ['#D4A373', '#14213D', '#E8C59E'],
       });
     }
   };
@@ -217,23 +202,22 @@ export default function FamilyQuiz({ visitorName }) {
                 exit={{ opacity: 0, x: -24 }}
                 transition={{ duration: 0.35 }}
               >
-                {/* Progress bar */}
                 <div className="mb-6">
-                  <div className="mb-2 flex items-center justify-between text-xs font-semibold text-amber-200">
+                  <div className="mb-2 flex items-center justify-between text-xs font-bold text-[#14213D]">
                     <span>
                       Question {step + 1} of {totalQ}
                     </span>
-                    <span>{Math.round(((step + 1) / totalQ) * 100)}%</span>
+                    <span className="text-[#B07D4B]">{Math.round(((step + 1) / totalQ) * 100)}%</span>
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#D4A373]/25">
                     <motion.div
                       animate={{ width: `${((step + 1) / totalQ) * 100}%` }}
-                      className="h-full rounded-full bg-gradient-to-r from-amber-300 via-pink-400 to-purple-500"
+                      className="h-full rounded-full bg-gradient-to-r from-[#14213D] to-[#D4A373]"
                     />
                   </div>
                 </div>
 
-                <h3 className="font-serif-luxury text-xl leading-snug font-bold text-white sm:text-2xl">
+                <h3 className="font-serif-luxury text-xl leading-snug font-bold text-[#212529] sm:text-2xl">
                   {currentQ.q}
                 </h3>
 
@@ -245,9 +229,9 @@ export default function FamilyQuiz({ visitorName }) {
                       whileHover={{ x: 4, scale: 1.01 }}
                       whileTap={{ scale: 0.99 }}
                       onClick={() => handleAnswer(opt.type)}
-                      className="flex w-full cursor-pointer items-center gap-3.5 rounded-2xl border border-white/15 bg-white/5 px-5 py-4 text-left text-sm font-medium text-slate-100 transition hover:border-amber-300/50 hover:bg-amber-400/10 sm:text-base"
+                      className="flex w-full cursor-pointer items-center gap-3.5 rounded-2xl border border-[#D4A373]/40 bg-[#F7F5F0] px-5 py-4 text-left text-sm font-medium text-[#212529] transition hover:border-[#14213D] hover:bg-white hover:shadow-md sm:text-base"
                     >
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-300/15 text-xs font-bold text-amber-200">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#14213D] text-xs font-bold text-[#D4A373]">
                         {String.fromCharCode(65 + idx)}
                       </span>
                       <span>{opt.text}</span>
@@ -263,36 +247,34 @@ export default function FamilyQuiz({ visitorName }) {
                 className="flex flex-col items-center text-center"
               >
                 {/* Live Preview Certificate Card */}
-                <div
-                  className={`relative w-full overflow-hidden rounded-2xl border-2 border-amber-300/70 bg-gradient-to-br ${result.bg} p-6 shadow-[0_0_50px_rgba(251,191,36,0.2)] sm:p-8`}
-                >
-                  <div className="mb-2 flex items-center justify-center gap-1.5 text-[11px] font-bold tracking-[0.2em] text-amber-200 uppercase">
-                    <Award className="h-4 w-4" />
+                <div className="relative w-full overflow-hidden rounded-2xl border-2 border-[#14213D] bg-[#F7F5F0] p-6 shadow-[0_18px_45px_rgba(20,33,61,0.14)] ring-2 ring-[#D4A373]/60 ring-inset sm:p-8">
+                  <div className="mb-2 flex items-center justify-center gap-1.5 text-[11px] font-bold tracking-[0.2em] text-[#5C677D] uppercase">
+                    <Award className="h-4 w-4 text-[#D4A373]" />
                     Official 2027 Award Certificate
-                    <Sparkles className="h-4 w-4" />
+                    <Sparkles className="h-4 w-4 text-[#D4A373]" />
                   </div>
 
                   <div className="mt-3 text-6xl">{result.emoji}</div>
-                  <p className="mt-3 text-xs tracking-widest text-slate-300 uppercase">
+                  <p className="mt-3 text-xs font-semibold tracking-widest text-[#5C677D] uppercase">
                     Proudly Awarded To
                   </p>
-                  <h3 className="font-display text-2xl font-bold text-white sm:text-4xl">
+                  <h3 className="font-display text-2xl font-bold text-[#212529] sm:text-4xl">
                     {displayName}
                   </h3>
-                  <div className="my-3 inline-block rounded-full border border-amber-300/40 bg-black/30 px-5 py-1.5 text-lg font-extrabold text-gold-glow sm:text-xl">
+                  <div className="my-3 inline-block rounded-full border border-[#D4A373] bg-[#14213D] px-5 py-1.5 text-lg font-extrabold text-[#F7F5F0] sm:text-xl">
                     {result.title}
                   </div>
-                  <p className="text-xs italic text-pink-200">&ldquo;{result.tagline}&rdquo;</p>
-                  <p className="mx-auto mt-3 max-w-md text-xs leading-relaxed text-slate-200 sm:text-sm">
+                  <p className="text-xs italic text-[#B07D4B]">&ldquo;{result.tagline}&rdquo;</p>
+                  <p className="mx-auto mt-3 max-w-md text-xs leading-relaxed text-[#5C677D] sm:text-sm">
                     {result.desc}
                   </p>
-                  <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-3 text-[11px] text-amber-200/80">
+                  <div className="mt-5 flex items-center justify-between border-t border-[#D4A373]/50 pt-3 text-[11px] font-semibold text-[#14213D]">
                     <span>Signed: {SITE_CONFIG.creatorName}</span>
                     <span>1 Jan 2027</span>
                   </div>
                 </div>
 
-                <div ref={downloadHintRef} className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                   <button
                     type="button"
                     onClick={downloadCertificate}
@@ -304,7 +286,7 @@ export default function FamilyQuiz({ visitorName }) {
                   <button
                     type="button"
                     onClick={resetQuiz}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:bg-white/10"
+                    className="btn-navy inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold"
                   >
                     <RotateCcw className="h-4 w-4" />
                     Retake Quiz

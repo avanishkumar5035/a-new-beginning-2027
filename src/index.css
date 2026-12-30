@@ -2,6 +2,13 @@
 
 @layer base {
   :root {
+    --color-bg: #F7F5F0;
+    --color-nav: #14213D;
+    --color-heading: #212529;
+    --color-desc: #5C677D;
+    --color-accent: #D4A373;
+    --color-accent-deep: #B07D4B;
+
     --font-display: 'Cinzel', 'Playfair Display', Georgia, serif;
     --font-serif: 'Playfair Display', Georgia, serif;
     --font-hand: 'Caveat', cursive, serif;
@@ -10,8 +17,8 @@
 
   html {
     scroll-behavior: smooth;
-    background-color: #050816;
-    color: #f8fafc;
+    background-color: #F7F5F0;
+    color: #212529;
     font-family: var(--font-sans);
     overflow-x: hidden;
   }
@@ -19,12 +26,13 @@
   body {
     overflow-x: hidden;
     background:
-      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(124, 58, 237, 0.28), transparent 60%),
-      radial-gradient(ellipse 60% 45% at 88% 25%, rgba(236, 72, 153, 0.16), transparent 60%),
-      radial-gradient(ellipse 60% 45% at 12% 70%, rgba(245, 158, 11, 0.14), transparent 60%),
-      linear-gradient(180deg, #050816 0%, #070b22 45%, #0c0926 75%, #050816 100%);
+      radial-gradient(ellipse 75% 45% at 50% -5%, rgba(212, 163, 115, 0.18), transparent 65%),
+      radial-gradient(ellipse 55% 40% at 92% 28%, rgba(20, 33, 61, 0.05), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 8% 74%, rgba(212, 163, 115, 0.14), transparent 65%),
+      #F7F5F0;
     background-attachment: fixed;
     min-height: 100vh;
+    color: #212529;
   }
 }
 
@@ -40,52 +48,62 @@
   font-family: var(--font-hand);
 }
 
-/* Glowing golden gradient text */
+/* Luxury heading metallic tone (readable on #F7F5F0) */
 .text-gold-glow {
-  background: linear-gradient(135deg, #fff6c2 0%, #fde047 32%, #f59e0b 68%, #fef08a 100%);
+  background: linear-gradient(135deg, #14213D 0%, #212529 38%, #A4713E 72%, #D4A373 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 22px rgba(251, 191, 36, 0.42));
+  filter: drop-shadow(0 2px 12px rgba(212, 163, 115, 0.22));
+}
+
+/* Accent gradient for dark (#14213D) surfaces */
+.text-gold-on-dark {
+  background: linear-gradient(135deg, #F7F5F0 0%, #F1D3B3 40%, #D4A373 85%, #F7F5F0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(212, 163, 115, 0.35));
 }
 
 .text-magic-gradient {
-  background: linear-gradient(120deg, #fde68a 0%, #f9a8d4 45%, #c4b5fd 85%, #fde047 100%);
+  background: linear-gradient(120deg, #14213D 0%, #9E6B3B 55%, #D4A373 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Glassmorphism surface */
+/* Elevated warm ivory card surface */
 .glass-card {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.025) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.90) 0%, rgba(247, 245, 240, 0.85) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 163, 115, 0.38);
   box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    0 12px 34px rgba(20, 33, 61, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .glass-card-strong {
-  background: linear-gradient(160deg, rgba(15, 20, 48, 0.84) 0%, rgba(18, 12, 42, 0.78) 100%);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(251, 191, 36, 0.22);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.95) 0%, rgba(250, 248, 243, 0.94) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(212, 163, 115, 0.50);
   box-shadow:
-    0 24px 70px rgba(0, 0, 0, 0.55),
-    0 0 40px rgba(139, 92, 246, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    0 20px 55px rgba(20, 33, 61, 0.09),
+    0 2px 10px rgba(212, 163, 115, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
-/* Subtle shimmer animation for buttons */
+/* Primary accent button */
 .btn-gold {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #fde047 0%, #f59e0b 52%, #ec4899 100%);
-  color: #170e2e;
-  box-shadow: 0 10px 30px rgba(245, 158, 11, 0.35), 0 0 24px rgba(236, 72, 153, 0.2);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+  background: linear-gradient(135deg, #D4A373 0%, #C48F5A 55%, #B57E48 100%);
+  color: #14213D;
+  border: 1px solid rgba(20, 33, 61, 0.12);
+  box-shadow: 0 10px 26px rgba(212, 163, 115, 0.38), 0 4px 12px rgba(20, 33, 61, 0.12);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
 }
 
 .btn-gold::after {
@@ -98,8 +116,8 @@
 }
 
 .btn-gold:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 14px 36px rgba(245, 158, 11, 0.48), 0 0 32px rgba(236, 72, 153, 0.34);
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 14px 32px rgba(212, 163, 115, 0.5), 0 6px 16px rgba(20, 33, 61, 0.16);
 }
 
 .btn-gold:hover::after {
@@ -107,30 +125,45 @@
 }
 
 .btn-gold:active {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(0) scale(0.985);
 }
 
-/* Subtle paper grain for emotional letter */
+/* Secondary navy button */
+.btn-navy {
+  background: #14213D;
+  color: #F7F5F0;
+  border: 1px solid #D4A373;
+  box-shadow: 0 10px 24px rgba(20, 33, 61, 0.22);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-navy:hover {
+  background: #1d2f56;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(20, 33, 61, 0.28);
+}
+
+/* Stationery paper for emotional letter */
 .letter-paper {
   background:
-    radial-gradient(circle at top right, rgba(251, 191, 36, 0.14), transparent 45%),
-    radial-gradient(circle at bottom left, rgba(244, 114, 182, 0.12), transparent 45%),
-    linear-gradient(180deg, #fffaf0 0%, #fdf2dc 100%);
-  color: #2d1f16;
+    radial-gradient(circle at top right, rgba(212, 163, 115, 0.16), transparent 48%),
+    radial-gradient(circle at bottom left, rgba(20, 33, 61, 0.04), transparent 48%),
+    linear-gradient(180deg, #FFFFFF 0%, #FBF8F1 100%);
+  color: #212529;
   box-shadow:
-    0 30px 75px rgba(0, 0, 0, 0.6),
-    inset 0 0 0 1px rgba(180, 128, 42, 0.28);
+    0 24px 65px rgba(20, 33, 61, 0.14),
+    inset 0 0 0 1px rgba(212, 163, 115, 0.52);
 }
 
-/* Star twinkle keyframes */
+/* Star / sparkle twinkle keyframes */
 @keyframes twinkle {
   0%, 100% {
-    opacity: 0.2;
+    opacity: 0.22;
     transform: scale(0.85);
   }
   50% {
-    opacity: 1;
-    transform: scale(1.25);
+    opacity: 0.85;
+    transform: scale(1.22);
   }
 }
 
@@ -206,12 +239,13 @@
 
 /* Custom sleek scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #050816;
+  background: #F7F5F0;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #f59e0b, #a855f7, #ec4899);
+  background: linear-gradient(180deg, #14213D, #D4A373);
   border-radius: 999px;
+  border: 2px solid #F7F5F0;
 }
